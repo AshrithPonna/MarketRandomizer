@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-//"to run,     mvn exec:java -Dexec.mainClass=MarketRandomizer"
-
 public class MarketRandomizer {
     public static void main(String[] args){
         RestClient restClient = RestClient.builder() // Client to request API information from yFinance (JSON parsed).
@@ -63,6 +61,7 @@ public class MarketRandomizer {
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Exchange:", firstStock.info().exchange().orElse("N/A"), secondStock.info().exchange().orElse("N/A"), thirdStock.info().exchange().orElse("N/A"));
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Price:", firstStock.info().currentPrice().orElse(null), secondStock.info().currentPrice().orElse(null), thirdStock.info().currentPrice().orElse(null));
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Cap:", firstStock.info().marketCap().orElse(null), secondStock.info().marketCap().orElse(null), thirdStock.info().marketCap().orElse(null));
+                System.out.println("");
 
             }else{
                 System.out.println("Sorry, that command wasn't recognized, please either input 'yes'/'no'.");
