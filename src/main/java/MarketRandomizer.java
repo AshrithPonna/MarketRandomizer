@@ -6,6 +6,7 @@ import org.springframework.web.client.RestClient; // Allows for a client to send
 import java.util.ArrayList; // Importing ArrayList to store ticker data without a constraint on size.
 import java.util.List; // List library allows for indexing and accessing properties for Array Lists.
 import java.util.Scanner; // Scanner library imported to allow for user input.
+import java.math.BigDecimal;
 
 public class MarketRandomizer { // Main class that holds the financial output algorithm.
     public static void main(String[] args){ // Main method housing algorithm that outputs to terminal.
@@ -62,7 +63,10 @@ public class MarketRandomizer { // Main class that holds the financial output al
                 }
 
 
-                YFinance request = new YFinance(restClient);
+                YFinance request = new YFinance(restClient); // YFinance object used to collaborate with client to request API information. 
+               
+                // Ticker objects related to YFinance object referenced to a ticker in the created array list based on random index value (this is later presented in terminal).
+               
                 Ticker firstStock = request.ticker(initialTickers.get(randomNumberOne));
                 Ticker secondStock = request.ticker(initialTickers.get(randomNumberTwo));
                 Ticker thirdStock = request.ticker(initialTickers.get(randomNumberThree));
@@ -84,9 +88,32 @@ public class MarketRandomizer { // Main class that holds the financial output al
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Exchange:", firstStock.info().exchange().orElse("N/A"), secondStock.info().exchange().orElse("N/A"), thirdStock.info().exchange().orElse("N/A"));
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Price:", firstStock.info().currentPrice().orElse(null), secondStock.info().currentPrice().orElse(null), thirdStock.info().currentPrice().orElse(null));
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Cap:", firstStock.info().marketCap().orElse(null), secondStock.info().marketCap().orElse(null), thirdStock.info().marketCap().orElse(null));
+
+                // (A CHART.JS graph accessible in a browser); Creating a bar chart with various configurations and parameters (like set type, fonts colors, titles, etc.); this information is based on selected tickers' current prices and symbols. 
+
+                String comparativeChart = String.format("{type:'bar',data:{labels:['%s','%s','%s'],datasets:[{label:'Ticker Performance (relative to current price ($))',data:[%.2f,%.2f,%.2f], borderColor: ['rgb(0,0,0)','rgb(0,0,0)','rgb(0,0,0)'],borderWidth:3}]}, options: {title: {display: true, text: 'Market Randomizer: Current Price Comparison Graph', fontColor: 'rgb(0,0,0)'}, scales:{xAxes:[{scaleLabel:{display: true, labelString: 'Comparative Tickers', fontColor: 'rgb(0,0,0)'}}], yAxes: [{scaleLabel: {display: true, labelString: 'Current Price ($)', fontColor: 'rgb(0,0,0)'}}]}}}", firstStock.symbol(), secondStock.symbol(), thirdStock.symbol(), firstStock.info().currentPrice().orElse(BigDecimal.ZERO), secondStock.info().currentPrice().orElse(BigDecimal.ZERO), thirdStock.info().currentPrice().orElse(BigDecimal.ZERO));
+                
+                // Chart above encoded to UTF_8 format to be appended to a link for viability. 
+                
+                String chartConverted = java.net.URLEncoder.encode(comparativeChart, java.nio.charset.StandardCharsets.UTF_8);
+                
+                // Adding final graph-based UI, and printing out an appended web link that client pastes in browser to see comparative graph of current prices between arbitrary tickers. 
+                
+                System.out.println("");
+                System.out.println("Generating Graph.");
+                System.out.println("Generating Graph..");
+                System.out.println("Generating Graph...");
+                System.out.println("");
+                System.out.println("Please search the link below in a browser to view a comparative chart!");
+                System.out.println("");
+                System.out.println("https://quickchart.io/chart?c=" + chartConverted);
                 System.out.println("");
 
             }else{
+
+                // UI elements in terminal to notify client of incorrect input. 
+
+                System.out.println("");
                 System.out.println("Sorry, that command wasn't recognized, please either input 'yes'/'no'."); // When the loop is broken, a final ending message is provided for clarity.
             }
 
