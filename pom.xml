@@ -1,18 +1,16 @@
-//Beginning configuration file of project.
-
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?> <!-- Beginning configuration file of project. -->
 <project xmlns="http://apache.org"
          xmlns:xsi="http://w3.org"
          xsi:schemaLocation="http://apache.org http://apache.org">
     <modelVersion>4.0.0</modelVersion>
 
-    // Project description for identification. 
+    <!-- Project description for identification. -->
 
     <groupId>com.marketrandomizer</groupId>
     <artifactId>MarketRandomizer</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    // Properties sets configurations for projects (target versions, compilation identifiers, etc).
+    <!-- Properties sets configurations for projects (target versions, compilation identifiers, etc). -->
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
@@ -20,11 +18,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    // Libraries substantiated (similar to downloaded) so that referenced import statements work 
+    <!-- Libraries substantiated (similar to downloaded) so that referenced import statements work 
     in context of this application. 
-     - Yahoo Finance
-     - Client to request API
-     - JSON conversion to read API messages
+     Yahoo Finance
+     Client to request API
+     JSON conversion to read API messages -->
 
     <dependencies>
         <dependency>
