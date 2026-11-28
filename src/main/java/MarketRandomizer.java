@@ -1,11 +1,11 @@
-import org.springframework.http.client.JdkClientHttpRequestFactory; // Client importations referenced below.
-import am.ik.yfinance4j.YFinance;   
-import am.ik.yfinance4j.Ticker; 
-import am.ik.yfinance4j.quote.StockInfo;
-import org.springframework.web.client.RestClient;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import org.springframework.http.client.JdkClientHttpRequestFactory; // Allows for client to work with Java based on its communication infrastructure (HTTP).
+import am.ik.yfinance4j.YFinance; // Allows access to the yfinance4j library which is the main component that corresponds to live financial data from Yahoo Finance (4j is Java).
+import am.ik.yfinance4j.Ticker; // Allows for ticker references to be understood and linked to the official yfinance4j library.
+import am.ik.yfinance4j.quote.StockInfo; // Subsidary of the yfinance4k library that allows for more in-depth financial attributes to be referenced.
+import org.springframework.web.client.RestClient; // Allows for a client to send reqests to API and read responses from said API.
+import java.util.ArrayList; // Importing ArrayList to store ticker data without a constraint on size.
+import java.util.List; // List library allows for indexing and accessing properties for Array Lists.
+import java.util.Scanner; // Scanner library imported to allow for user input.
 
 public class MarketRandomizer {
     public static void main(String[] args){
@@ -14,14 +14,12 @@ public class MarketRandomizer {
             .defaultHeader("User-Agent", "Mozilla/5.0")
             .build();
 
-        ArrayList<String> initialTickers = new ArrayList<>(List.of("SARO", "AIR", "LOAR", "DRS", "AVAV", 
+        ArrayList<String> initialTickers = new ArrayList<>(List.of("SARO", "AIR", "LOAR", "DRS", "AVAV", // Array List of randomized tickers that are referenced during Scanner later on.
         "FI", "BR", "VIAV", "LECO", "VMI", "CGNX", "WSO", "DAR", "URI", "GLDD", "ALH", "WLDN"));
 
         int randomNumberOne = 0;
         int randomNumberTwo = 0;
         int randomNumberThree = 0;
-
-        
 
         Scanner reader = new Scanner(System.in);
         System.out.println("");
