@@ -21,9 +21,9 @@ There are several important criterion in the base model for prioritization:
 * Financial metrics are stored in an array list, which, in a **randomized** methodology, are visibly presented in groups of **3**.
 
 ## Flowchart Representation (Architecture)
-`This is representative of the functionality and logistics behind this program; each identifier corresponds to a certain function of the program and how it relates to various inputs, outputs, libraries, etc.
+```This is representative of the functionality and logistics behind this program; each identifier corresponds to a certain function of the program and how it relates to various inputs, outputs, libraries, etc.
 
-For functionality, data is fetched from the yfinance4j library, serving as a gateway between Java and Yahoo Finance. From here, based on arbitrary valuations, and the addition of an ArrayList, indexed tickers are selected, and with the help of a client that requests information from Yahoo Finance, information on tickers are referenced. All taking place within a while loop, user input prompts the visibility of financial information attributed to these tickers, and with the addition of a scheduled graph-based feature, financial performance based on current price ($) market metrics are compared and shown via a link.`
+For functionality, data is fetched from the yfinance4j library, serving as a gateway between Java and Yahoo Finance. From here, based on arbitrary valuations, and the addition of an ArrayList, indexed tickers are selected, and with the help of a client that requests information from Yahoo Finance, information on tickers are referenced. All taking place within a while loop, user input prompts the visibility of financial information attributed to these tickers, and with the addition of a scheduled graph-based feature, financial performance based on current price ($) market metrics are compared and shown via a link.```
 
 <img width="956" height="567" alt="SystemDiagram" src="https://github.com/user-attachments/assets/0f4364b9-e5d0-4d98-841e-42b64a1de518" />
 
