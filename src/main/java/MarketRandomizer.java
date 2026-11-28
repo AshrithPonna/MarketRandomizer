@@ -87,7 +87,7 @@ public class MarketRandomizer { // Main class that holds the financial output al
 
                 String comparativeChart = String.format("{type:'bar',data:{labels:['%s','%s','%s'],datasets:[{label:'Current Price of Ticker ($)',data:[%.2f,%.2f,%.2f]}]}}", firstStock.symbol(), secondStock.symbol(), thirdStock.symbol(), firstStock.info().currentPrice().orElse(null), secondStock.info().currentPrice().orElse(null), thirdStock.info().currentPrice().orElse(null));
                 String chartConverted = java.net.URLEncoder.encode(comparativeChart, java.nio.charset.StandardCharsets.UTF_8);
-                System.out.println("https://quickchart.io" + chartConverted);
+                System.out.println("https://quickchart.io/chart?c=" + chartConverted);
             
                 System.out.println("");
 
