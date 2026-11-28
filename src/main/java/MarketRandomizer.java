@@ -7,26 +7,34 @@ import java.util.ArrayList; // Importing ArrayList to store ticker data without 
 import java.util.List; // List library allows for indexing and accessing properties for Array Lists.
 import java.util.Scanner; // Scanner library imported to allow for user input.
 
-public class MarketRandomizer {
-    public static void main(String[] args){
+public class MarketRandomizer { // Main class that holds the financial output algorithm.
+    public static void main(String[] args){ // Main method housing algorithm that outputs to terminal.
         RestClient restClient = RestClient.builder() // Client to request API information from yFinance (JSON parsed).
-            .requestFactory(new JdkClientHttpRequestFactory())
-            .defaultHeader("User-Agent", "Mozilla/5.0")
-            .build();
+            .requestFactory(new JdkClientHttpRequestFactory()) // Switches client version to modern to prevent connectivity issues. 
+            .defaultHeader("User-Agent", "Mozilla/5.0") // Client information sent to server for identification. 
+            .build(); // Client object fully constructed for requesting API.
 
         ArrayList<String> initialTickers = new ArrayList<>(List.of("SARO", "AIR", "LOAR", "DRS", "AVAV", // Array List of randomized tickers that are referenced during Scanner later on.
         "FI", "BR", "VIAV", "LECO", "VMI", "CGNX", "WSO", "DAR", "URI", "GLDD", "ALH", "WLDN"));
 
-        int randomNumberOne = 0;
+        // Random number variables initialized for conditional checks and index referencing of aforementioned array list.
+        
+        int randomNumberOne = 0; 
         int randomNumberTwo = 0;
         int randomNumberThree = 0;
 
-        Scanner reader = new Scanner(System.in);
-        System.out.println("");
+        Scanner reader = new Scanner(System.in); // Scanner object initialized for user input reference (yes or no, for example).
+        
+        // Formal UI syntax in terminal for the finance application. 
+        
+        System.out.println(""); 
         System.out.println("Welcome to Market Randomizer!");
         System.out.println("");
         System.out.println("Please note that this system loops until you prompt 'no' during the next iteration.");
         System.out.println("");
+       
+       
+        
         while (true){
             System.out.println("To begin, would you like to see the randomized selection of assets constructed (yes/no)?");
             System.out.println("");
