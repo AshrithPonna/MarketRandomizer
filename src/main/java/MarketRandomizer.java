@@ -93,9 +93,9 @@ public class MarketRandomizer { // Main class that holds the financial output al
                 System.out.println("Generating Graph..");
                 System.out.println("Generating Graph...");
                 System.out.println("");
-
-                System.out.println("Graph Link: https://quickchart.io/chart?c=ye" + chartConverted);
-            
+                System.out.println("Please search the link below in a browser to view a comparative chart!");
+                System.out.println("");
+                System.out.println("https://quickchart.io/chart?c=" + chartConverted);
                 System.out.println("");
 
             }else{
