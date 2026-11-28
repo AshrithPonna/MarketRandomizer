@@ -28,6 +28,7 @@ There are several important criterion in the base model for prioritization:
 <img width="956" height="567" alt="SystemDiagram" src="https://github.com/user-attachments/assets/0f4364b9-e5d0-4d98-841e-42b64a1de518" />
 
 ## Project Roadmap
+`All listed attributes are finalized components of this project, there are more features in the works!`
 - [x] API data requests and fetches, all based on an integrated client.
 - [x] Conditional-based analyses, relative to Scanner-centric user inputs in Java.
 - [x] Apache Maven dependency verifications, correlative to imported libraries.
