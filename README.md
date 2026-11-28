@@ -52,9 +52,9 @@ There are several important criterion in the base model for prioritization:
 ## Technical Stack
 * Language(s): Java
 * IDE(s): Visual Studio Code
-* Library(s): Math, Java.io, BigDecimal, Scanner, List, ArrayList, RestClient, yfinance4j (Ticker and YFinance)
-* External Tool(s): Yahoo Finance (API), QuickChart (API) (both for data handling and migration), and RestClient (for API requests)
-* Data Storage(s): ArrayLists, Lists, ints, and Strings
+* Library(s): Math, Java.io, BigDecimal, Scanner, List, ArrayList, RestClient, JdkClientHttpRequestFactory, yfinance4j (Ticker, YFinance)
+* External Tool(s): Yahoo Finance (API), QuickChart (API), RestClient (Client) 
+* Data Storage(s): ArrayLists, Lists, ints, Strings
 
 ## Project Demo
 `Please click the link below to view a live YouTube demo of the application.`
