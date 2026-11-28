@@ -2,11 +2,13 @@
 _A CS19300 project that shows terminal output, primarily regarding randomized stock information (with a goal of introducing clients to more "hidden" asset options)._
 # Project Initialization
 To run the program, 
-1. In Maven, a Java dependency, run the following: 
+1. Please note that you **need Apache Maven, a dependency-based application.**
+2. Once acquired, ensure that your mandatory 'pom.xml' file is the same as the one in this directory for all viable import dependencies.
+3. In Maven, a Java dependency, run the following: 
 ```bash
 mvn exec:java -Dexec.mainClass=MarketRandomizer
 ```
-2. Follow the prompts to either loop or close the program.
+4. Follow the prompts to either loop or close the program.
 
 
 ## Project Relevance
@@ -19,9 +21,24 @@ There are several important criterion in the base model for prioritization:
 * Financial metrics are stored in an array list, which, in a **randomized** methodology, are visibly presented in groups of **3**.
 
 ## Flowchart Representation (Architecture)
-`This is representative of the functionality and logistics behind this program; each identifier corresponds to a certain function of the program and how it relates to various inputs, outputs, libraries, etc.`
+`This is representative of the functionality and logistics behind this program; each identifier corresponds to a certain function of the program and how it relates to various inputs, outputs, libraries, etc.
+
+For functionality, data is fetched from the yfinance4j library, serving as a gateway between Java and Yahoo Finance. From here, based on arbitrary valuations, and the addition of an ArrayList, indexed tickers are selected, and with the help of a client that requests information from Yahoo Finance, information on tickers are referenced. All taking place within a while loop, user input prompts the visibility of financial information attributed to these tickers, and with the addition of a scheduled graph-based feature, financial performance based on current price ($) market metrics are compared and shown via a link. 
 
 <img width="956" height="567" alt="SystemDiagram" src="https://github.com/user-attachments/assets/0f4364b9-e5d0-4d98-841e-42b64a1de518" />
+
+## Project Roadmap
+[x] API data requests and fetches, all based on an integrated client.
+[x] Conditional-based analyses, relative to Scanner-centric user inputs in Java.
+[x] Apache Maven dependency verifications, correlative to imported libraries.
+[x] Creating RestClient object to allow for API requests (manually modernized and identified, leading to built variant).
+[x] ArrayList indexing based on arbitrary values.
+[x] Requesting API based on common referenced object YFinance (and other subsidiaries like Ticker).
+[x] UI-based terminal output developed for output clarity.
+[x] Creating loop-based user-input selection, accounting for boundary cases like incorrect user inputs and exiting systems.
+[x] Changing padding and syntax behind terminal outputs for clarity.
+[x] (SCHEDULED) - Creating a chart.js encoded link for graph generation (via QuickChart API).
+
 
 ## Future Plans
 `Every aspect listed are generalized ideas and are not limited to the ideas themselves.`
@@ -31,15 +48,13 @@ There are several important criterion in the base model for prioritization:
 * Showing extra financial details about assets (just being more in-depth about metrics in general).
 * Incorporating the ability for users to change the number of stocks being presented randomly (i.e., count = 1 --> count = 5).
 
-## Project Attributes
-[x] 
-[x] 
-[x] 
-
 ## Technical Stack
 * API(s): Yahoo Finance (API) data handling and migration
 * Language(s): Java
 * IDE(s): Visual Studio Code
 * Function(s): Math.random() and Java.io.*
 
-_Last Updated: 11/24/2026 @ 5:30 P.M._
+## Project Demo
+
+
+_Last Updated: 11/28/2026 @ 5:30 P.M._
