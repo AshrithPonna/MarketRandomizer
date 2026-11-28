@@ -100,6 +100,7 @@ public class MarketRandomizer { // Main class that holds the financial output al
                 System.out.println("");
 
             }else{
+                System.out.println("");
                 System.out.println("Sorry, that command wasn't recognized, please either input 'yes'/'no'."); // When the loop is broken, a final ending message is provided for clarity.
             }
 
