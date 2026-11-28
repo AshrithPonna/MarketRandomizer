@@ -2,6 +2,7 @@
 _A CS19300 project that shows terminal output, primarily regarding randomized stock information (with a goal of introducing clients to more "hidden" asset options)._
 # Project Initialization
 `Please note that additional Maven folders in the directory are expected for Maven compilation and build capabilities.`
+
 To run the program, 
 1. Please note that you **need Apache Maven, a dependency-based application.**
 2. Once acquired, ensure that your mandatory 'pom.xml' file is the same as the one in this directory for all viable import dependencies.
