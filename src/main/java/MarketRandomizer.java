@@ -34,32 +34,49 @@ public class MarketRandomizer { // Main class that holds the financial output al
         System.out.println("");
        
        
+
+        while (true){ // While loop that keeps prompting for user input until they select 'no'.
+            
+            // Continuing terminal UI formality via instructions.
         
-        while (true){
             System.out.println("To begin, would you like to see the randomized selection of assets constructed (yes/no)?");
             System.out.println("");
-            String input = reader.nextLine();
-            if (input.equals("no")){
-                break;
-            }else if (input.equals("yes")){
-                randomNumberOne = 0;
+        
+            String input = reader.nextLine(); // Waiting to see what the user types in the terminal, which is checked within conditionals later. 
+            if (input.equals("no")){ // Conditional statement that checks if the user inputs 'no'.
+                break; // Breaks the loop if aforementioned is true. 
+            }else if (input.equals("yes")){ // Conditional statement that checks if the user inputs 'yes'.
+
+                // Setting arbitrary index values to 0 (same value) to pass the first conditional below so that unique numbers are assigned. 
+            
+                randomNumberOne = 0; 
                 randomNumberTwo = 0;
                 randomNumberThree = 0;
+
+                // Iterates (while true), noting that all aforementioned random numbers are equal to each other; this continues until unique numbers are assigned (prevent same stocks from showing up).
+
                 while (randomNumberOne == randomNumberTwo || randomNumberTwo == randomNumberThree || randomNumberOne == randomNumberThree){
                     randomNumberOne = (int)(Math.random() * initialTickers.size());
                     randomNumberTwo = (int)(Math.random() * initialTickers.size());
                     randomNumberThree = (int)(Math.random() * initialTickers.size());
                 }
+
+
                 YFinance request = new YFinance(restClient);
                 Ticker firstStock = request.ticker(initialTickers.get(randomNumberOne));
                 Ticker secondStock = request.ticker(initialTickers.get(randomNumberTwo));
                 Ticker thirdStock = request.ticker(initialTickers.get(randomNumberThree));
 
+                // This is a representation of formal UI and padded financial information outputted to terminal. 
+                
                 System.out.println("");
                 System.out.println("Processing.");
                 System.out.println("Processing..");
                 System.out.println("Processing...");
                 System.out.println("");
+
+                // Left-aligned columns based on static variables and ticker.longName() lengths (data organized in this manner for clarity).
+
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Company:", firstStock.info().longName().orElse("N/A"), secondStock.info().longName().orElse("N/A"), thirdStock.info().longName().orElse("N/A"));
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Ticker:",firstStock.symbol(), secondStock.symbol(), thirdStock.symbol());
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Sector:", firstStock.info().sector().orElse("N/A"), secondStock.info().sector().orElse("N/A"), thirdStock.info().sector().orElse("N/A"));
@@ -70,16 +87,18 @@ public class MarketRandomizer { // Main class that holds the financial output al
                 System.out.println("");
 
             }else{
-                System.out.println("Sorry, that command wasn't recognized, please either input 'yes'/'no'.");
+                System.out.println("Sorry, that command wasn't recognized, please either input 'yes'/'no'."); // When the loop is broken, a final ending message is provided for clarity.
             }
 
         }
+
+        // Final UI message printed to terminal to let the client know that the application has ended.
+
         System.out.println("");
         System.out.println("Thanks for using this application, have a great day!");
         System.out.println("");
 
-        reader.close();
-
+        reader.close(); // Scanner object closed, indicating that user input is no long read. 
 
     }
 
