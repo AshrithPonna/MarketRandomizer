@@ -63,7 +63,10 @@ public class MarketRandomizer { // Main class that holds the financial output al
                 }
 
 
-                YFinance request = new YFinance(restClient);
+                YFinance request = new YFinance(restClient); // YFinance object used to collaborate with client to request API information. 
+               
+                // Ticker objects related to YFinance object referenced to a ticker in the created array list based on random index value (this is later presented in terminal).
+               
                 Ticker firstStock = request.ticker(initialTickers.get(randomNumberOne));
                 Ticker secondStock = request.ticker(initialTickers.get(randomNumberTwo));
                 Ticker thirdStock = request.ticker(initialTickers.get(randomNumberThree));
