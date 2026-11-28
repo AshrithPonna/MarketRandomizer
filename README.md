@@ -50,12 +50,14 @@ There are several important criterion in the base model for prioritization:
 * Incorporating the ability for users to change the number of stocks being presented randomly (i.e., count = 1 --> count = 5).
 
 ## Technical Stack
-* API(s): Yahoo Finance (API) data handling and migration
 * Language(s): Java
 * IDE(s): Visual Studio Code
-* Function(s): Math.random() and Java.io.*
+* Library(s): Math, Java.io, BigDecimal, Scanner, List, ArrayList, RestClient, yfinance4j (Ticker and YFinance)
+* External Tool(s): Yahoo Finance (API), QuickChart (API) (both for data handling and migration), and RestClient (for API requests)
+* Data Storage(s): ArrayLists, Lists, ints, and Strings
 
 ## Project Demo
+`Please click the link below to view a live YouTube demo of the application.`
 
 
 _Last Updated: 11/28/2026 @ 5:30 P.M._
