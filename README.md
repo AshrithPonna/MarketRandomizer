@@ -28,7 +28,7 @@ There are several important criterion in the base model for prioritization:
 <img width="956" height="567" alt="SystemDiagram" src="https://github.com/user-attachments/assets/0f4364b9-e5d0-4d98-841e-42b64a1de518" />
 
 ## Project Roadmap
-`All listed attributes are finalized components of this project, there are more features in the works!`
+`Components listed are finalized and in the works, do expect updates soon!`
 - [x] API data requests and fetches, all based on an integrated client.
 - [x] Conditional-based analyses, relative to Scanner-centric user inputs in Java.
 - [x] Apache Maven dependency verifications, correlative to imported libraries.
@@ -39,6 +39,10 @@ There are several important criterion in the base model for prioritization:
 - [x] Creating loop-based user-input selection, accounting for boundary cases like incorrect user inputs and exiting systems.
 - [x] Changing padding and syntax behind terminal outputs for clarity.
 - [x] (SCHEDULED) - Creating a chart.js encoded link for graph generation (via QuickChart API).
+- [ ] (SCHEDULED) - Allowing users to change the number of financial assets on screen.
+- [ ] (SCHEDULED) - Allowing users to specify what sectors or industries they'd like to have preference-based assets for.
+- [ ] (SCHEDULED) - Allowing users to be able to view various different financial graph variations (possible independent tickers; individual metrics).
+- [ ] (SCHEDULED) - UI improvements (potentially adding time, date, animation, or optimized effects to the terminal system). 
 
 
 ## Future Plans
