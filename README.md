@@ -3,8 +3,9 @@ _A CS19300 project that shows terminal output, primarily regarding randomized st
 # Project Initialization
 To run the program, 
 1. Please note that you **need Apache Maven, a dependency-based application.**
-2. Once acquired, ensure that your mandatory 'pom.xml' file is the same as the one in this directory for all viable import dependencies.
-3. In Maven, a Java dependency, run the following: 
+_(note: maven test cases and additional files in your directory are expected for Maven compilation and building capabilities.)_
+3. Once acquired, ensure that your mandatory 'pom.xml' file is the same as the one in this directory for all viable import dependencies.
+4. In Maven, a Java dependency, run the following: 
 ```bash
 mvn exec:java -Dexec.mainClass=MarketRandomizer
 ```
