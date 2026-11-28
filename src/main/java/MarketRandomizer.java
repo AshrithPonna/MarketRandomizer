@@ -6,6 +6,7 @@ import org.springframework.web.client.RestClient; // Allows for a client to send
 import java.util.ArrayList; // Importing ArrayList to store ticker data without a constraint on size.
 import java.util.List; // List library allows for indexing and accessing properties for Array Lists.
 import java.util.Scanner; // Scanner library imported to allow for user input.
+import java.math.BigDecimal;
 
 public class MarketRandomizer { // Main class that holds the financial output algorithm.
     public static void main(String[] args){ // Main method housing algorithm that outputs to terminal.
@@ -85,7 +86,7 @@ public class MarketRandomizer { // Main class that holds the financial output al
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Price:", firstStock.info().currentPrice().orElse(null), secondStock.info().currentPrice().orElse(null), thirdStock.info().currentPrice().orElse(null));
                 System.out.printf("%-12s" + "%-" + firstStock.info().longName().orElse("N/A").length() + "s | %-" + secondStock.info().longName().orElse("N/A").length() + "s | %-" + thirdStock.info().longName().orElse("N/A").length() + "s%n", "Cap:", firstStock.info().marketCap().orElse(null), secondStock.info().marketCap().orElse(null), thirdStock.info().marketCap().orElse(null));
 
-                String comparativeChart = String.format("{type:'bar',data:{labels:['%s','%s','%s'],datasets:[{label:'Current Price of Ticker ($)',data:[%.2f,%.2f,%.2f]}]}}", firstStock.symbol(), secondStock.symbol(), thirdStock.symbol(), firstStock.info().currentPrice().orElse(null), secondStock.info().currentPrice().orElse(null), thirdStock.info().currentPrice().orElse(null));
+                String comparativeChart = String.format("{type:'bar',data:{labels:['%s','%s','%s'],datasets:[{label:'Current Price of Ticker ($)',data:[%.2f,%.2f,%.2f]}]}}", firstStock.symbol(), secondStock.symbol(), thirdStock.symbol(), firstStock.info().currentPrice().orElse(BigDecimal.ZERO), secondStock.info().currentPrice().orElse(null), thirdStock.info().currentPrice().orElse(null));
                 String chartConverted = java.net.URLEncoder.encode(comparativeChart, java.nio.charset.StandardCharsets.UTF_8);
                 
                 System.out.println("");
