@@ -6,7 +6,7 @@ import org.springframework.web.client.RestClient; // Allows for a client to send
 import java.util.ArrayList; // Importing ArrayList to store ticker data without a constraint on size.
 import java.util.List; // List library allows for indexing and accessing properties for Array Lists.
 import java.util.Scanner; // Scanner library imported to allow for user input.
-import java.math.BigDecimal;
+import java.math.BigDecimal; // Library imported as a failsafe to .currentPrice() invalid outputs (the aforementioned function outputs BigDecimals).
 
 public class MarketRandomizer { // Main class that holds the financial output algorithm.
     public static void main(String[] args){ // Main method housing algorithm that outputs to terminal.
